@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { formatPrice, formatTimeAgo } from "@/components/helpers/format";
+import { formatPriceIn } from "@/components/helpers/prices";
 import { vendorLabel } from "@/components/helpers/vendors";
 import { Chip, Table, TableCell, TableHeader, ZoomThumb } from "@/components/ui";
 import { NavPages } from "@/config/navPages";
@@ -36,7 +37,7 @@ function VendorChips({ vendors }: { vendors: EVendor[] }) {
 
 interface CatalogTableProps {
   items: CatalogGame[];
-  /** Currency of the lowest prices. */
+  /** Currency of the original and the lowest prices. */
   currency: ECurrency;
 }
 
@@ -76,9 +77,7 @@ export default function CatalogTable({ items, currency }: CatalogTableProps) {
               <VendorChips vendors={availableVendors} />
             </TableCell>
             <TableCell className="text-right font-code whitespace-nowrap">
-              {game.initialPrice === null || game.initialCurrency === null
-                ? "—"
-                : formatPrice(game.initialPrice, game.initialCurrency)}
+              {formatPriceIn(game.initialPrices, currency)}
             </TableCell>
             <TableCell className="text-right font-code font-semibold whitespace-nowrap">
               {lowestPrice === null ? "—" : formatPrice(lowestPrice, currency)}
