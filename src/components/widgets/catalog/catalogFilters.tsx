@@ -1,11 +1,20 @@
 "use client";
 
 import { useState } from "react";
+import {
+  activationPlatformLabel,
+  deviceLabel,
+  regionLabel,
+} from "@/components/helpers/offerAttributes";
 import { vendorLabel } from "@/components/helpers/vendors";
 import { Button, Field, Input, Select } from "@/components/ui";
+import ChipFilter from "@/components/widgets/chipFilter";
 import TagPicker from "@/components/widgets/tagPicker";
 import { DEFAULT_CURRENCY, DEFAULT_SORT } from "@/config/catalog";
+import { EActivationPlatform } from "@/domain/entities/enums/EActivationPlatform";
 import { ECurrency } from "@/domain/entities/enums/ECurrency";
+import { EDevice } from "@/domain/entities/enums/EDevice";
+import { ERegion } from "@/domain/entities/enums/ERegion";
 import { ESort } from "@/domain/entities/enums/ESort";
 import type { EVendor } from "@/domain/entities/enums/EVendor";
 import { type GamesFilterWithCurrency, validatePriceRange } from "@/lib/shared/gamesFilterParams";
@@ -21,6 +30,14 @@ const SORT_OPTIONS: { value: ESort; label: string }[] = [
   { value: ESort.NAME_REVERSED, label: "Name: Z–A" },
 ];
 
+// Unknown is left out: it is not a choice, just a value the scraper could not read. Unknown regions always
+// match a region filter anyway.
+const PLATFORM_OPTIONS = Object.values(EActivationPlatform).filter(
+  (platform) => platform !== EActivationPlatform.UNKNOWN,
+);
+const DEVICE_OPTIONS = Object.values(EDevice);
+const REGION_OPTIONS = Object.values(ERegion).filter((region) => region !== ERegion.UNKNOWN);
+
 /** Form state: prices stay as typed until the filter is applied. */
 interface FilterDraft {
   name: string;
@@ -31,12 +48,18 @@ interface FilterDraft {
   priceTo: string;
   sort: ESort;
   tags: string[];
+  activationPlatforms: EActivationPlatform[];
+  devices: EDevice[];
+  regions: ERegion[];
 }
 
 function toDraft(filter: GamesFilterWithCurrency): FilterDraft {
   return {
     name: filter.name ?? "",
     vendor: filter.vendor ?? "",
+    activationPlatforms: filter.activationPlatforms ?? [],
+    devices: filter.devices ?? [],
+    regions: filter.regions ?? [],
     currency: filter.currency ?? DEFAULT_CURRENCY,
     priceFrom: filter.min === undefined ? "" : String(filter.min),
     priceTo: filter.max === undefined ? "" : String(filter.max),
@@ -86,6 +109,9 @@ export default function CatalogFilters({ filter, vendors, tags, onApply }: Catal
       min,
       max,
       vendor: draft.vendor || undefined,
+      activationPlatforms: draft.activationPlatforms,
+      devices: draft.devices,
+      regions: draft.regions,
       currency: draft.currency,
       sort: draft.sort,
       tags: draft.tags,
@@ -205,6 +231,28 @@ export default function CatalogFilters({ filter, vendors, tags, onApply }: Catal
           selected={draft.tags}
           onChange={(value) => set("tags", value)}
           searchPlaceholder="Find tag"
+        />
+        <ChipFilter
+          label="Platform"
+          options={PLATFORM_OPTIONS}
+          optionLabel={activationPlatformLabel}
+          selected={draft.activationPlatforms}
+          onChange={(value) => set("activationPlatforms", value)}
+        />
+        <ChipFilter
+          label="Device"
+          options={DEVICE_OPTIONS}
+          optionLabel={deviceLabel}
+          selected={draft.devices}
+          onChange={(value) => set("devices", value)}
+        />
+        <ChipFilter
+          label="Region"
+          options={REGION_OPTIONS}
+          optionLabel={regionLabel}
+          selected={draft.regions}
+          onChange={(value) => set("regions", value)}
+          hint="Global offers and offers with an unknown region always match."
         />
       </div>
     </div>

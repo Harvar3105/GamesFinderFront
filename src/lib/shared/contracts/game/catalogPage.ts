@@ -1,14 +1,27 @@
 import type { Game } from "@/domain/entities/game";
+import type { EActivationPlatform } from "@/domain/entities/enums/EActivationPlatform";
 import type { ECurrency } from "@/domain/entities/enums/ECurrency";
+import type { EDevice } from "@/domain/entities/enums/EDevice";
+import type { ERegion } from "@/domain/entities/enums/ERegion";
 import type { ESort } from "@/domain/entities/enums/ESort";
 import type { EVendor } from "@/domain/entities/enums/EVendor";
 
-/** The backend GamesFilter. Prices are compared with the lowest offer price in the requested currency. */
+/**
+ * The backend GamesFilter. Prices are compared with the lowest offer price in the requested currency.
+ * The offer conditions (`vendor`, `activationPlatforms`, `devices`, `regions`) apply to the same offers that give
+ * the price, so the price filter, the price sort and the lowest price come only from offers matching all of them.
+ * An empty list does not filter.
+ */
 export interface GamesFilter {
   min?: number;
   max?: number;
-  /** Only offers of this vendor count for the price filter, the price sort and the lowest price. */
   vendor?: EVendor;
+  /** The offer is activated on one of these platforms. */
+  activationPlatforms?: EActivationPlatform[];
+  /** The offer runs on at least one of these devices. */
+  devices?: EDevice[];
+  /** The offer is activated in one of these regions; Global and Unknown offers always match. */
+  regions?: ERegion[];
   sort?: ESort;
   /** A game must have every listed tag. */
   tags?: string[];
