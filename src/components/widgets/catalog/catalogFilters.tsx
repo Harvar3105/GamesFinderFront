@@ -36,6 +36,8 @@ const PLATFORM_OPTIONS = Object.values(EActivationPlatform).filter(
   (platform) => platform !== EActivationPlatform.UNKNOWN,
 );
 const DEVICE_OPTIONS = Object.values(EDevice);
+// TODO: [Stage5] Preselect the regions that suit the user (UserData preferences.region, an ISO country code)
+// once the backend maps countries to ERegion.
 const REGION_OPTIONS = Object.values(ERegion).filter((region) => region !== ERegion.UNKNOWN);
 
 /** Form state: prices stay as typed until the filter is applied. */
