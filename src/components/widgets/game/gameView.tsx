@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { BffRoutes } from "@/config/bffRoutes";
-import { formatPrice } from "@/components/helpers/format";
+import { formatPriceIn } from "@/components/helpers/prices";
 import { useGameOffers } from "@/components/hooks/useGames";
 import { ButtonLink, Chip, Icon, Panel, SectionHeading, Thumb } from "@/components/ui";
 import OffersTable from "@/components/widgets/game/offersTable";
@@ -13,7 +13,7 @@ import BFFFetch, { type FetchError } from "@/lib/client/fetch/bffFetch";
 
 interface GameViewProps {
   id: string;
-  /** Currency of the shown offers, resolved by the page. */
+  /** Currency of the original price and the shown offers, resolved by the page. */
   currency: ECurrency;
 }
 
@@ -78,11 +78,7 @@ export default function GameView({ id, currency }: GameViewProps) {
           <dl className="grid grid-cols-[repeat(auto-fit,minmax(180px,1fr))] gap-related-lg">
             <div className="flex flex-col gap-related-xs">
               <dt className="typo-small">Original price</dt>
-              <dd className="typo-price-lg">
-                {game.initialPrice === null || game.initialCurrency === null
-                  ? "—"
-                  : formatPrice(game.initialPrice, game.initialCurrency)}
-              </dd>
+              <dd className="typo-price-lg">{formatPriceIn(game.initialPrices, currency)}</dd>
             </div>
             <div className="flex flex-col gap-related-xs">
               <dt className="typo-small">Original store</dt>
@@ -143,7 +139,7 @@ function GameOffers({ gameId, currency }: { gameId: string; currency: ECurrency 
         />
       ) : (
         <Panel padding="none">
-          <OffersTable offers={query.data.offers} />
+          <OffersTable offers={query.data.offers} currency={currency} />
         </Panel>
       )}
     </section>

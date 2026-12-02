@@ -1,5 +1,5 @@
 import type { Entity } from "./entity";
-import type { ECurrency } from "./enums/ECurrency";
+import type { Price } from "./price";
 
 export interface GameStoreMetadata {
   tags: string[];
@@ -17,7 +17,7 @@ export interface Game extends Entity {
   description: string | null;
   headerImage: string | null;
   isReleased: boolean;
-  initialPrice: number | null;
-  initialCurrency: ECurrency | null;
+  /** Base (non-discounted) prices in the original store (Steam), one per currency. */
+  initialPrices: Price[];
   storeMetadata: GameStoreMetadata | null;
 }
