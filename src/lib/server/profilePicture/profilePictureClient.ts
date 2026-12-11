@@ -1,9 +1,9 @@
 import "server-only";
 
 import { config } from "@/lib/config";
-import ApiClient from "../apiClient";
+import BackendClient from "@/lib/server/backendClient";
 
-/** Identity response headers that the BFF passes to the browser together with the picture. */
+/** Backend response headers that the BFF passes to the browser together with the picture. */
 const FORWARDED_HEADERS = [
   "content-type",
   "etag",
@@ -20,10 +20,12 @@ export interface ProfilePictureResult {
   headers: Headers;
 }
 
-// FIXME: [Stage5] Upload (PUT, multipart) and delete (DELETE) the signed-in user's own picture.
-// FIXME: [Stage6] Moderation: DELETE <endpoint>/<userId>.
-/** Identity profile pictures. GET is anonymous, so no token or client IP is sent. */
-export class ProfilePictureClient extends ApiClient {
+// FIXME: [Stage5] Upload (PUT, multipart field `file`) and delete (DELETE) the signed-in user's own picture.
+// FIXME: [Stage6] Moderation: DELETE <endpoint>/<userId> (ADMIN / MANAGER).
+/**
+ * Profile pictures, stored by the backend in the user's UserData. GET is anonymous, so no token is sent.
+ */
+export class ProfilePictureClient extends BackendClient {
   constructor(uri: string) {
     super(uri);
   }
@@ -50,4 +52,4 @@ export class ProfilePictureClient extends ApiClient {
   }
 }
 
-export const profilePictureClient = new ProfilePictureClient(config.identityUri);
+export const profilePictureClient = new ProfilePictureClient(config.backendUrl);

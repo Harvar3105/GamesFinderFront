@@ -3,7 +3,7 @@ import { DEFAULT_AVATAR } from "@/config/assets";
 import { toErrorResponse } from "@/lib/server/errors";
 import { profilePictureClient } from "@/lib/server/profilePicture/profilePictureClient";
 
-// Anonymous, like the Identity endpoint, so <img> tags can load any user's picture. The ETag is passed both
+// Anonymous, like the backend endpoint, so <img> tags can load any user's picture. The ETag is passed both
 // ways, so the browser revalidates the picture and gets 304 while it has not changed.
 export async function GET(
   request: NextRequest,

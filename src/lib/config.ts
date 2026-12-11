@@ -3,7 +3,6 @@ import "server-only";
 export class Config {
   // FIXME: [Stage6] Add the Identity manage/* role endpoints.
   public readonly identityUri: string;
-  public readonly profilePictureEndpoint: string;
   public readonly userRegisterEndpoint: string;
   public readonly userLoginEndpoint: string;
   public readonly userSessionEndpoint: string;
@@ -18,6 +17,7 @@ export class Config {
   public readonly gameOffersEndpoint: string;
   public readonly vendorsEndpoint: string;
   public readonly tagsEndpoint: string;
+  public readonly profilePictureEndpoint: string;
 
   public readonly userDataEndpoint: string;
   public readonly userPreferencesEndpoint: string;
@@ -46,7 +46,6 @@ export class Config {
 
   constructor() {
     this.identityUri = process.env.IDENTITY_URI!;
-    this.profilePictureEndpoint = process.env.PROFILE_PICTURE!;
     this.userRegisterEndpoint = process.env.USER_REGISTRATION!;
     this.userLoginEndpoint = process.env.USER_LOGIN!;
     this.userSessionEndpoint = process.env.USER_SESSION!;
@@ -61,6 +60,7 @@ export class Config {
     this.gameOffersEndpoint = process.env.BACKEND_GET_GAME_OFFERS!;
     this.vendorsEndpoint = process.env.BACKEND_GET_VENDORS!;
     this.tagsEndpoint = process.env.BACKEND_GET_TAGS!;
+    this.profilePictureEndpoint = process.env.BACKEND_PROFILE_PICTURE!;
 
     this.userDataEndpoint = process.env.BACKEND_USER_DATA!;
     this.userPreferencesEndpoint = process.env.BACKEND_USER_PREFERENCES!;
