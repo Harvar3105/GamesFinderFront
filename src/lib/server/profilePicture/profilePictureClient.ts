@@ -1,5 +1,6 @@
 import "server-only";
 
+import type { ProfilePictureMetadata } from "@/domain/entities/profilePicture";
 import { config } from "@/lib/config";
 import BackendClient from "@/lib/server/backendClient";
 
@@ -20,10 +21,10 @@ export interface ProfilePictureResult {
   headers: Headers;
 }
 
-// FIXME: [Stage5] Upload (PUT, multipart field `file`) and delete (DELETE) the signed-in user's own picture.
 // FIXME: [Stage6] Moderation: DELETE <endpoint>/<userId> (ADMIN / MANAGER).
 /**
- * Profile pictures, stored by the backend in the user's UserData. GET is anonymous, so no token is sent.
+ * Profile pictures, stored by the backend apart from UserData and keyed by the user id. GET is anonymous, so
+ * no token is sent; upload and delete act on the signed-in user's own picture, taken from the token.
  */
 export class ProfilePictureClient extends BackendClient {
   constructor(uri: string) {
@@ -49,6 +50,36 @@ export class ProfilePictureClient extends BackendClient {
 
     const status = response.status as ProfilePictureResult["status"];
     return { status, body: status === 200 ? response.data : null, headers };
+  }
+
+  /**
+   * Replaces the signed-in user's picture. The backend detects the format from the content, so the file name
+   * and type do not matter; a file it rejects (too large, wrong format or dimensions) is thrown as an axios
+   * error (400 / 413) with a readable message.
+   */
+  uploadPicture(sessionId: string, file: Blob): Promise<ProfilePictureMetadata> {
+    const form = new FormData();
+    form.append("file", file);
+
+    return this.authorizedRequest<ProfilePictureMetadata>(sessionId, {
+      method: "PUT",
+      url: config.profilePictureEndpoint,
+      data: form,
+      // Overrides the JSON default; axios adds the boundary.
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+  }
+
+  /** Removes the signed-in user's picture; false when there was none. */
+  async deletePicture(sessionId: string): Promise<boolean> {
+    const status = await this.authorizedRequest<number>(sessionId, {
+      method: "DELETE",
+      url: config.profilePictureEndpoint,
+      validateStatus: (status) => status === 204 || status === 404,
+      transformResponse: (_data, _headers, status) => status,
+    });
+
+    return status === 204;
   }
 }
 
