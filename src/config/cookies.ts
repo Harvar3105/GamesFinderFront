@@ -8,7 +8,10 @@
  */
 export const PreferenceCookies = {
   theme: "theme",
-  /** The last currency the user picked; the `?currency=` page parameter takes precedence over it. */
+  /**
+   * The last picked currency, or the user's preferred one after sign-in; the `?currency=` page parameter takes
+   * precedence over it.
+   */
   currency: "currency",
 } as const;
 

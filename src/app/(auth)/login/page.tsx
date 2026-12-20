@@ -8,13 +8,16 @@ import { useState } from "react";
 import { ExternalLinks } from "@/config/externalLinksConfig";
 import { hasErrors } from "@/components/helpers/authValidations";
 import { validateLogin } from "@/lib/shared/authValidation";
+import { useSavedCurrency } from "@/components/providers/currencyProvider";
 import { useUser } from "@/components/providers/userProvider";
 import { Button, Checkbox, Field, Input } from "@/components/ui";
 import AlreadySignedIn from "@/components/widgets/alreadySignedIn";
 import AuthPanel from "@/components/widgets/authPanel";
 import RequestErrorAlert from "@/components/widgets/requestErrorAlert";
-import type { User } from "@/domain/entities/user";
+import { DEFAULT_CURRENCY } from "@/config/catalog";
 import { NavPages } from "@/config/navPages";
+import { readCurrency } from "@/domain/entities/enums/ECurrency";
+import type { User, UserData } from "@/domain/entities/user";
 import BFFFetch, { FetchError } from "@/lib/client/fetch/bffFetch";
 import LoginPayload from "@/lib/client/contracts/auth/loginPayload";
 
@@ -33,6 +36,7 @@ function validate(login: string, password: string): LoginErrors {
 export default function LoginPage() {
   const router = useRouter();
   const { authUser, isLoggedIn } = useUser();
+  const { saveCurrency } = useSavedCurrency();
   // Checked once on open: signing in on this page must not show the "already signed in" message.
   const [signedInOnOpen] = useState(isLoggedIn);
 
@@ -40,6 +44,15 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [keepSignedIn, setKeepSignedIn] = useState(false);
   const [errors, setErrors] = useState<LoginErrors>({});
+
+  const applyPreferredCurrency = async () => {
+    try {
+      const userData = await BFFFetch<UserData>({ uri: BffRoutes.userData, method: "GET" });
+      saveCurrency(readCurrency(userData.preferredCurrency) ?? DEFAULT_CURRENCY);
+    } catch {
+      // The user is signed in either way and keeps the saved currency; the BFF logs the failure.
+    }
+  };
 
   const mutation = useMutation<User, FetchError, LoginPayload>({
     mutationFn: (data) =>
@@ -49,9 +62,12 @@ export default function LoginPage() {
         headers: { "Content-Type": "application/json" },
         body: data,
       }),
-    onSuccess: (user) => {
+    onSuccess: async (user) => {
       authUser(user);
+      await applyPreferredCurrency();
       router.replace(NavPages.home);
+      // Drops the pages cached with the previous currency.
+      router.refresh();
     },
   });
 

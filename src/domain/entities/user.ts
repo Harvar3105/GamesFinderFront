@@ -23,7 +23,8 @@ export interface WishlistItem {
 
 /** Backend data of a user; its id is the Identity user id. The profile picture is not part of it. */
 export interface UserData extends Entity {
-  steamId64: number | null;
+  /** A string: 17-digit SteamIDs exceed Number.MAX_SAFE_INTEGER. */
+  steamId64: string | null;
   wishlistSyncedAt: string | null;
   wishlistSyncStatus: EWishlistSyncStatus;
   steamWishlist: WishlistItem[];

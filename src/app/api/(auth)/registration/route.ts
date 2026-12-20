@@ -1,9 +1,11 @@
 import { authClient } from "@/lib/server/auth/authClient";
 import { parseRegistrationPayload } from "@/lib/server/auth/authPayloads";
 import type { IdentityRegistrationRequest } from "@/lib/server/contracts/auth/registration";
+import { readPageCurrency } from "@/lib/server/currency";
 import { toErrorResponse } from "@/lib/server/errors";
 import { logger } from "@/lib/server/logger";
 import { startSession } from "@/lib/server/session";
+import { saveInitialPreferredCurrency } from "@/lib/server/userData/preferredCurrency";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(request: NextRequest) {
@@ -27,6 +29,7 @@ export async function POST(request: NextRequest) {
   try {
     const response = await authClient.register(registration);
     const user = await startSession(response, keepSignedIn);
+    await saveInitialPreferredCurrency(response.accessToken, await readPageCurrency());
 
     return NextResponse.json(user, { status: 200 });
   } catch (error) {

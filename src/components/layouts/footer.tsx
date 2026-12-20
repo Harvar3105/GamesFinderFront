@@ -2,17 +2,14 @@ import { Suspense } from "react";
 import { ExternalLinks } from "@/config/externalLinksConfig";
 import { ButtonLink, Icon } from "@/components/ui";
 import CurrencyPicker from "@/components/widgets/currencyPicker";
-import { readPageCurrency } from "@/lib/server/currency";
 
-export default async function Footer() {
-  const savedCurrency = await readPageCurrency();
-
+export default function Footer() {
   return (
     <footer className="flex flex-wrap items-center justify-between gap-related-lg bg-container px-edge-x py-attention-sm">
       <div className="flex flex-wrap items-center gap-related-lg">
         <span className="font-code">© 2026 GAMES FINDER</span>
         <Suspense>
-          <CurrencyPicker savedCurrency={savedCurrency} />
+          <CurrencyPicker />
         </Suspense>
       </div>
       <div className="flex flex-wrap items-center gap-related-sm">

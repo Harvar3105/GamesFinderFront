@@ -5,6 +5,7 @@ export const BffRoutes = {
   logout: "/api/logout",
   logoutAll: "/api/logout-all",
   session: "/api/session",
+  userData: "/api/userData",
   games: "/api/games",
   vendors: "/api/vendors",
   tags: "/api/tags",

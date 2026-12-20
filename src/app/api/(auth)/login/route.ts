@@ -28,9 +28,6 @@ export async function POST(request: NextRequest) {
 
   try {
     const response = await authClient.login(identityLogin);
-
-    // FIXME: [Stage5] Load UserData from the backend (GET UserData/userData) with the new access token.
-
     const user = await startSession(response, keepSignedIn);
 
     return NextResponse.json(user, { status: 200 });
