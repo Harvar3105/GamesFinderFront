@@ -1,5 +1,6 @@
 import "server-only";
 
+import type ChangeEmailPayload from "@/lib/client/contracts/account/changeEmailPayload";
 import type ChangePasswordPayload from "@/lib/client/contracts/account/changePasswordPayload";
 import type LoginPayload from "@/lib/client/contracts/auth/loginPayload";
 import type RegistrationPayload from "@/lib/client/contracts/auth/registrationPayload";
@@ -69,4 +70,17 @@ export function parseChangePasswordPayload(body: unknown): ParseResult<ChangePas
   if (newPassword === null) return { ok: false, message: "Enter a new password." };
 
   return { ok: true, value: { currentPassword, newPassword } };
+}
+
+export function parseChangeEmailPayload(body: unknown): ParseResult<ChangeEmailPayload> {
+  if (!isRecord(body)) return { ok: false, message: INVALID_BODY_MESSAGE };
+
+  const newEmail = readTrimmed(body.newEmail);
+  const emailError = validateEmail(newEmail);
+  if (emailError) return { ok: false, message: emailError };
+
+  const password = readPassword(body.password);
+  if (password === null) return { ok: false, message: "Enter your password." };
+
+  return { ok: true, value: { newEmail, password } };
 }
