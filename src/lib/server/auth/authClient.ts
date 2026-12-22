@@ -4,6 +4,11 @@ import type { AxiosRequestConfig } from "axios";
 import { headers } from "next/headers";
 import { config } from "@/lib/config";
 import ApiClient from "../apiClient";
+import type {
+  IdentityChangeEmailRequest,
+  IdentityChangePasswordRequest,
+  IdentityDeleteAccountRequest,
+} from "@/lib/server/contracts/auth/account";
 import type { IdentityAuthResponse, IdentityLoginRequest } from "@/lib/server/contracts/auth/login";
 import type { IdentityLogoutRequest } from "@/lib/server/contracts/auth/logout";
 import type { IdentityRegistrationRequest } from "@/lib/server/contracts/auth/registration";
@@ -87,6 +92,38 @@ export class AuthClient extends ApiClient {
     await this.post<void>(
       config.userLogoutAllEndpoint,
       undefined,
+      await identityRequestConfig(accessToken),
+    );
+  }
+
+  // changePassword and changeEmail revoke every session of the user: call them only through
+  // withSessionTokenRotation() from lib/server/session, which stores the returned pair under the refresh lock.
+  async changePassword(
+    accessToken: string,
+    data: IdentityChangePasswordRequest,
+  ): Promise<IdentityTokens> {
+    return this.post<IdentityTokens, IdentityChangePasswordRequest>(
+      config.userChangePasswordEndpoint,
+      data,
+      await identityRequestConfig(accessToken),
+    );
+  }
+
+  async changeEmail(
+    accessToken: string,
+    data: IdentityChangeEmailRequest,
+  ): Promise<IdentityTokens> {
+    return this.post<IdentityTokens, IdentityChangeEmailRequest>(
+      config.userChangeEmailEndpoint,
+      data,
+      await identityRequestConfig(accessToken),
+    );
+  }
+
+  async deleteAccount(accessToken: string, data: IdentityDeleteAccountRequest): Promise<void> {
+    await this.post<void, IdentityDeleteAccountRequest>(
+      config.userDeleteAccountEndpoint,
+      data,
       await identityRequestConfig(accessToken),
     );
   }

@@ -1,8 +1,8 @@
 "use client";
 
-import PlaceholderSection from "@/components/widgets/placeholderSection";
+import ChangePasswordForm from "@/components/widgets/account/changePasswordForm";
 
-// FIXME: [Stage5] Add the change password, change email, sessions and delete account blocks.
+// FIXME: [Stage5] Add the change email, sessions and delete account blocks.
 export default function AccountSecurityPage() {
-  return <PlaceholderSection />;
+  return <ChangePasswordForm />;
 }
