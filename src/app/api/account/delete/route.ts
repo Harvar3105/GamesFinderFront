@@ -40,6 +40,8 @@ export async function POST(request: NextRequest) {
 
   // Roles come from Identity, not from the client. Staff accounts are kept by the project, although Identity
   // itself lets anyone but the last root holder delete their account.
+  // FIXME: fetchCurrentUser returns null for any failure, so an unreachable Identity is answered with 401
+  // "session expired" instead of 503. Restore the user here in a way that tells these cases apart.
   const user = await fetchCurrentUser();
   if (!user) return NextResponse.json(SESSION_EXPIRED_MESSAGE, { status: 401 });
   if (isPrivileged(user)) return NextResponse.json(PRIVILEGED_ACCOUNT_MESSAGE, { status: 403 });
