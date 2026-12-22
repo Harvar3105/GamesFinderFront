@@ -90,17 +90,26 @@ function toUser({ user, roles }: { user: IdentityUser; roles: string[] }): User 
   };
 }
 
+/**
+ * Restores the user of the session from Identity. Throws BffError 401 when the session is gone, and the Identity
+ * error otherwise, so that a route can tell an ended session from an unreachable Identity (toErrorResponse).
+ */
+export async function restoreUser(sessionId: string): Promise<User> {
+  // Only the access token is sent: with a refresh token Identity would rotate the tokens itself,
+  // bypassing the refresh lock.
+  const restored = await withAccessToken(sessionId, (accessToken) =>
+    authClient.session({ accessToken }),
+  );
+  return toUser(restored);
+}
+
+/** Like restoreUser, for the session of the request; any failure is logged and gives null. */
 export async function fetchCurrentUser(): Promise<User | null> {
   const sessionId = await readSessionId();
   if (!sessionId) return null;
 
   try {
-    // Only the access token is sent: with a refresh token Identity would rotate the tokens itself,
-    // bypassing the refresh lock.
-    const restored = await withAccessToken(sessionId, (accessToken) =>
-      authClient.session({ accessToken }),
-    );
-    return toUser(restored);
+    return await restoreUser(sessionId);
   } catch (error) {
     if (error instanceof BffError && error.status === 401) return null;
 
