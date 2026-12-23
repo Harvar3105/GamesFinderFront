@@ -9,14 +9,18 @@ import { useUser } from "@/components/providers/userProvider";
 import { NavPages } from "@/config/navPages";
 import BFFFetch, { type FetchError } from "@/lib/client/fetch/bffFetch";
 
-/** Ends the session in the BFF, clears the user and goes home; a failure is shown as a banner with a retry. */
-export function useSignOut() {
+/**
+ * Ends the session in the BFF, clears the user and goes home; a failure is shown as a banner with a retry.
+ * With `everywhere`, every session of the user is ended, on all devices.
+ */
+export function useSignOut({ everywhere = false }: { everywhere?: boolean } = {}) {
   const { logout } = useUser();
   const { notify } = useNotifications();
   const router = useRouter();
 
   const mutation = useMutation<unknown, FetchError>({
-    mutationFn: () => BFFFetch({ uri: BffRoutes.logout, method: "POST" }),
+    mutationFn: () =>
+      BFFFetch({ uri: everywhere ? BffRoutes.logoutAll : BffRoutes.logout, method: "POST" }),
     onSuccess: () => {
       logout();
       router.replace(NavPages.home);

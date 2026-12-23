@@ -7,7 +7,12 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ExternalLinks } from "@/config/externalLinksConfig";
 import { hasErrors } from "@/components/helpers/authValidations";
-import { USERNAME_MAX_LENGTH, validateEmail, validateUsername } from "@/lib/shared/authValidation";
+import {
+  PASSWORD_REQUIREMENTS,
+  USERNAME_MAX_LENGTH,
+  validateEmail,
+  validateUsername,
+} from "@/lib/shared/authValidation";
 import { useUser } from "@/components/providers/userProvider";
 import { Button, Checkbox, Field, Input } from "@/components/ui";
 import AlreadySignedIn from "@/components/widgets/alreadySignedIn";
@@ -17,10 +22,6 @@ import type RegistrationPayload from "@/lib/client/contracts/auth/registrationPa
 import type { User } from "@/domain/entities/user";
 import { NavPages } from "@/config/navPages";
 import BFFFetch, { FetchError } from "@/lib/client/fetch/bffFetch";
-
-// Mirrors the Identity Security:Password config; Identity checks the password and reports a violation itself.
-const PASSWORD_REQUIREMENTS =
-  "At least 8 characters, with an uppercase letter, a lowercase letter and a digit.";
 
 interface RegistrationForm {
   username: string;

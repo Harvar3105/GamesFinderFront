@@ -35,3 +35,7 @@ export function validateEmail(email: string): string | undefined {
   if (!isValidEmail(email)) return INVALID_EMAIL_MESSAGE;
   return undefined;
 }
+
+// Mirrors the Identity Security:Password config; Identity checks the password and reports a violation itself.
+export const PASSWORD_REQUIREMENTS =
+  "At least 8 characters, with an uppercase letter, a lowercase letter and a digit.";

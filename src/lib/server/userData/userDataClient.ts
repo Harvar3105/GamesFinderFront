@@ -40,6 +40,11 @@ export class UserDataClient extends BackendClient {
       userRequestConfig(accessToken),
     );
   }
+
+  /** Removes every project record of the user, the profile picture included. */
+  async deleteUserData(accessToken: string): Promise<void> {
+    await this.delete<void>(config.userDataEndpoint, userRequestConfig(accessToken));
+  }
 }
 
 export const userDataClient = new UserDataClient(config.backendUrl);

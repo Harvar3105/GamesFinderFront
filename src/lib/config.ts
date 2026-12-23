@@ -8,6 +8,9 @@ export class Config {
   public readonly userSessionEndpoint: string;
   public readonly userLogoutEndpoint: string;
   public readonly userLogoutAllEndpoint: string;
+  public readonly userChangePasswordEndpoint: string;
+  public readonly userChangeEmailEndpoint: string;
+  public readonly userDeleteAccountEndpoint: string;
   public readonly tokenRefreshEndpoint: string;
   public readonly tokenValidateEndpoint: string;
 
@@ -51,6 +54,9 @@ export class Config {
     this.userSessionEndpoint = process.env.USER_SESSION!;
     this.userLogoutEndpoint = process.env.USER_LOGOUT!;
     this.userLogoutAllEndpoint = process.env.USER_LOGOUT_ALL!;
+    this.userChangePasswordEndpoint = process.env.USER_CHANGE_PASSWORD!;
+    this.userChangeEmailEndpoint = process.env.USER_CHANGE_EMAIL!;
+    this.userDeleteAccountEndpoint = process.env.USER_DELETE_ACCOUNT!;
     this.tokenRefreshEndpoint = process.env.TOKEN_REFRESH!;
     this.tokenValidateEndpoint = process.env.TOKEN_VALIDATE!;
 

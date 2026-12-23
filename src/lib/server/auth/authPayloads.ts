@@ -1,5 +1,8 @@
 import "server-only";
 
+import type ChangeEmailPayload from "@/lib/client/contracts/account/changeEmailPayload";
+import type DeleteAccountPayload from "@/lib/client/contracts/account/deleteAccountPayload";
+import type ChangePasswordPayload from "@/lib/client/contracts/account/changePasswordPayload";
 import type LoginPayload from "@/lib/client/contracts/auth/loginPayload";
 import type RegistrationPayload from "@/lib/client/contracts/auth/registrationPayload";
 import { validateEmail, validateLogin, validateUsername } from "@/lib/shared/authValidation";
@@ -53,4 +56,41 @@ export function parseRegistrationPayload(body: unknown): ParseResult<Registratio
   if (keepSignedIn === null) return { ok: false, message: INVALID_BODY_MESSAGE };
 
   return { ok: true, value: { username, email, password: body.password, keepSignedIn } };
+}
+
+const readPassword = (value: unknown): string | null =>
+  typeof value === "string" && value ? value : null;
+
+export function parseChangePasswordPayload(body: unknown): ParseResult<ChangePasswordPayload> {
+  if (!isRecord(body)) return { ok: false, message: INVALID_BODY_MESSAGE };
+
+  const currentPassword = readPassword(body.currentPassword);
+  if (currentPassword === null) return { ok: false, message: "Enter your current password." };
+
+  const newPassword = readPassword(body.newPassword);
+  if (newPassword === null) return { ok: false, message: "Enter a new password." };
+
+  return { ok: true, value: { currentPassword, newPassword } };
+}
+
+export function parseChangeEmailPayload(body: unknown): ParseResult<ChangeEmailPayload> {
+  if (!isRecord(body)) return { ok: false, message: INVALID_BODY_MESSAGE };
+
+  const newEmail = readTrimmed(body.newEmail);
+  const emailError = validateEmail(newEmail);
+  if (emailError) return { ok: false, message: emailError };
+
+  const password = readPassword(body.password);
+  if (password === null) return { ok: false, message: "Enter your password." };
+
+  return { ok: true, value: { newEmail, password } };
+}
+
+export function parseDeleteAccountPayload(body: unknown): ParseResult<DeleteAccountPayload> {
+  if (!isRecord(body)) return { ok: false, message: INVALID_BODY_MESSAGE };
+
+  const password = readPassword(body.password);
+  if (password === null) return { ok: false, message: "Enter your password." };
+
+  return { ok: true, value: { password } };
 }

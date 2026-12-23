@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 import { mergeClassNames } from "@/components/helpers/mergeClassNames";
 
-export type ButtonVariant = "primary" | "secondary" | "ghost";
+export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger";
 export type ButtonSize = "md" | "compact";
 export type ButtonJustify = "center" | "start";
 
@@ -14,6 +14,8 @@ const variants: Record<ButtonVariant, string> = {
   primary: "bg-primary hover:outline-2 hover:outline-text",
   secondary: "bg-component hover:outline-1 hover:outline-text",
   ghost: "bg-transparent hover:outline-1 hover:outline-text",
+  /** Irreversible actions, such as deleting the account. */
+  danger: "bg-error-bg hover:outline-2 hover:outline-text",
 };
 
 const sizes: Record<ButtonSize, string> = {
