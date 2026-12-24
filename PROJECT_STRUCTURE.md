@@ -190,4 +190,4 @@ The backend (GamesFinderOrchester) and the Identity server are the source of tru
 | Stage6 | administration: scraping tasks, roles, picture moderation |
 | Stage7 | documentation |
 
-Planned frontend work is marked with `FIXME: [StageN]`; work blocked on the backend or Identity with `TODO: [StageN]`.
+Planned work is marked with `TODO: [StageN]`, placeholders and known bugs with `FIXME: [StageN]` (see `AGENTS.md`). Older tags may still use `FIXME: [StageN]` for planned work.
