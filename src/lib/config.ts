@@ -25,7 +25,10 @@ export class Config {
   public readonly userDataEndpoint: string;
   public readonly userPreferencesEndpoint: string;
   public readonly userHiddenGamesEndpoint: string;
-  public readonly userSteamAccountEndpoint: string;
+  public readonly userWishlistEndpoint: string;
+  public readonly userWishlistBlacklistEndpoint: string;
+  /** Base path of the linked platform accounts: `/<platform>`, `/<platform>/wishlist`, `/missingGames`. */
+  public readonly integrationsEndpoint: string;
 
   public readonly steamScrapeEndpoint: string;
   public readonly instantGamingScrapeIdsEndpoint: string;
@@ -71,7 +74,9 @@ export class Config {
     this.userDataEndpoint = process.env.BACKEND_USER_DATA!;
     this.userPreferencesEndpoint = process.env.BACKEND_USER_PREFERENCES!;
     this.userHiddenGamesEndpoint = process.env.BACKEND_USER_HIDDEN_GAMES!;
-    this.userSteamAccountEndpoint = process.env.BACKEND_USER_STEAM_ACCOUNT!;
+    this.userWishlistEndpoint = process.env.BACKEND_USER_WISHLIST!;
+    this.userWishlistBlacklistEndpoint = process.env.BACKEND_USER_WISHLIST_BLACKLIST!;
+    this.integrationsEndpoint = process.env.BACKEND_INTEGRATIONS!;
 
     this.steamScrapeEndpoint = process.env.BACKEND_SCRAPE_STEAM!;
     this.instantGamingScrapeIdsEndpoint = process.env.BACKEND_SCRAPE_IG_IDS!;
