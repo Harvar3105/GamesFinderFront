@@ -13,6 +13,7 @@ export {
 export { default as Chip, ChipToggle } from "./chip";
 export { default as Field, Input, Select, Checkbox, type ControlSize } from "./field";
 export { default as Icon, type IconName } from "./icon";
+export { default as PublicIcon, PUBLIC_ICON_NAMES, type PublicIconName } from "./publicIcon";
 export { default as IconButton, IconLink } from "./iconButton";
 export { default as NavLink } from "./navLink";
 export { default as PageHeading } from "./pageHeading";
